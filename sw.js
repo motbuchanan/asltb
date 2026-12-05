@@ -1,5 +1,5 @@
-// ASL with TB service worker v0.1 · Nov 30 2026
-const CACHE = "asltb-v0-1";
+// ASL with TB service worker v0.3 · Dec 5 2026
+const CACHE = "asltb-v0-3";
 const SHELL = ["./", "index.html", "manifest.json", "icon-192.png", "icon-512.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => {

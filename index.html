@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="build" content="0.1">
+<meta name="build" content="0.3">
 <meta name="robots" content="noindex">
 <title>ASL with TB</title>
 <meta name="description" content="Teacher Bill's ASL class companion: lessons, fingerspelling and a sign dictionary.">
@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<!-- ASL with TB v0.1 · Nov 30 2026 -->
+<!-- ASL with TB v0.3 · Dec 5 2026 -->
 <style>
 :root{
   --ground:#dfe4e8; --card:#ffffff; --ink:#1c1f24; --soft:#5d6670;
@@ -27,9 +27,22 @@ button{font:inherit;color:inherit;cursor:pointer}
 header.top{background:var(--ink);color:#fff;padding:env(safe-area-inset-top) 0 0}
 .plaid{height:14px;background:var(--plaid)}
 .bar{display:flex;align-items:center;gap:16px;padding:12px clamp(12px,2vw,32px);flex-wrap:wrap}
-.brand{display:flex;align-items:baseline;gap:10px;margin-right:auto}
-.brand h1{margin:0;font-size:clamp(22px,1.6vw + 12px,36px);font-weight:800;letter-spacing:.01em}
+.brand{display:flex;flex-direction:column;gap:6px;margin-right:auto;padding:4px 0 2px}
+.spellmark{position:relative;margin:0;display:flex;align-items:flex-end;gap:clamp(6px,1vw,16px);cursor:pointer;padding-bottom:12px;border-radius:8px;outline-offset:6px}
+.spellmark .grp{display:flex;gap:clamp(3px,.45vw,7px)}
+.hc{display:flex;flex-direction:column;align-items:center;background:#fff;border-radius:7px;width:clamp(40px,2.6vw + 26px,74px);height:clamp(54px,3.4vw + 34px,98px);padding:5px 3px 3px;box-shadow:0 3px 0 #0b0d10;transform:rotate(var(--r,0deg));transition:transform .18s}
+.hc img{flex:1;min-height:0;width:100%;object-fit:contain;display:block}
+.hc b{color:var(--ink);font-size:clamp(12px,.55vw + 9px,18px);line-height:1;font-weight:800;margin-top:2px}
+.spellmark .with{color:#fff;font-weight:800;font-size:clamp(20px,1.3vw + 12px,34px);line-height:1;padding:0 2px 14px;letter-spacing:.01em}
+.spellmark .cursor{position:absolute;left:0;bottom:0;height:6px;width:0;border-radius:3px;background:var(--red);transition:left .22s cubic-bezier(.2,.8,.2,1),width .22s cubic-bezier(.2,.8,.2,1),opacity .4s}
+.spellmark.go .hc{opacity:0;transform:translateY(-22px) rotate(calc(var(--r,0deg) - 10deg))}
+.spellmark.go .with{opacity:0}
+.spellmark .hc.in{opacity:1;transform:rotate(var(--r,0deg));transition:transform .34s cubic-bezier(.2,1.5,.4,1),opacity .2s}
+.spellmark .with.in{opacity:1;transition:opacity .3s}
+.spellmark .hc.lit{transform:translateY(-6px) rotate(0deg) scale(1.06)}
+.spellmark:active .hc{transform:translateY(2px) rotate(var(--r,0deg));box-shadow:0 1px 0 #0b0d10}
 .brand small{color:#aab3bc;font-size:.7em}
+@media (prefers-reduced-motion:reduce){.spellmark .hc,.spellmark .cursor,.spellmark .with{transition:none!important}.spellmark.go .hc,.spellmark.go .with{opacity:1;transform:rotate(var(--r,0deg))}}
 nav.tabs{display:flex;gap:6px;flex-wrap:wrap}
 nav.tabs button{background:transparent;border:2px solid #3b414a;color:#fff;border-radius:var(--r1);padding:10px 18px;font-weight:700;min-height:48px}
 nav.tabs button[aria-selected=true]{background:#fff;color:var(--ink);border-color:#fff}
@@ -146,7 +159,7 @@ a.btn{text-decoration:none;color:var(--ink);display:inline-flex;align-items:cent
 <header class="top">
   <div class="plaid"></div>
   <div class="bar">
-    <div class="brand"><h1>ASL with TB</h1><small>Teacher Bill's class</small></div>
+    <div class="brand"><h1 class="spellmark go" id="spellmark" role="button" tabindex="0" aria-label="ASL with TB. Tap to spell it out loud."><span class="grp"><span class="hc" style="--r:-4deg"><img src="letter-a.png" alt="" onerror="this.remove()"><b>A</b></span><span class="hc" style="--r:2deg"><img src="letter-s.png" alt="" onerror="this.remove()"><b>S</b></span><span class="hc" style="--r:-2deg"><img src="letter-l.png" alt="" onerror="this.remove()"><b>L</b></span></span><span class="with">with</span><span class="grp"><span class="hc" style="--r:3deg"><img src="letter-t.png" alt="" onerror="this.remove()"><b>T</b></span><span class="hc" style="--r:-3deg"><img src="letter-b.png" alt="" onerror="this.remove()"><b>B</b></span></span><i class="cursor" aria-hidden="true"></i></h1><small>Teacher Bill's class</small></div>
     <nav class="tabs" role="tablist">
       <button role="tab" data-v="lessons" aria-selected="true">Lessons</button>
       <button role="tab" data-v="spell" aria-selected="false">Spell it</button>
@@ -208,7 +221,7 @@ a.btn{text-decoration:none;color:var(--ink);display:inline-flex;align-items:cent
 
 <footer class="foot">
   <span>Lesson order follows Dr. Bill Vicars' ASL University at Lifeprint.com.</span>
-  <button class="badge" id="badge">v0.1 · Nov 30</button>
+  <button class="badge" id="badge">v0.3 · Dec 5</button>
 </footer>
 </div>
 
@@ -217,7 +230,7 @@ a.btn{text-decoration:none;color:var(--ink);display:inline-flex;align-items:cent
 
 <script>
 const WORDS=[[1,"AGAIN","repeat, re-, over","a/again"],[1,"DEAF","","d/deaf"],[1,"DON'T-UNDERSTAND","","u/understand"],[1,"HEARING","culturally hearing; say, public","h/hearing"],[1,"LEARN","","l/learn"],[1,"LIKE","the feeling","l/like"],[1,"MEANING","","m/meaning"],[1,"MEET","","m/meet"],[1,"NAME","","n/name"],[1,"NICE","clean","n/nice"],[1,"NO","","n/no"],[1,"SIGN","as in signing","s/sign"],[1,"SLOW","","s/slow"],[1,"STUDENT","","s/student"],[1,"TEACHER","","t/teacher"],[1,"THANK-YOU","","t/thankyou"],[1,"UNDERSTAND","","u/understand"],[1,"WHAT","","w/what"],[1,"WHERE","","w/where"],[1,"WHO","","w/who"],[1,"WHY","","w/why"],[1,"YES","","y/yes"],[1,"YOUR","","y/your"],[1,"WE","us","w/we"],[1,"IX (point)","he, she, it, me, you, this, there, that person","i/ix"],[2,"BOY","","b/boy"],[2,"BROTHER","","b/brother"],[2,"CHILD","children","c/child"],[2,"DAD","","d/dad"],[2,"DIVORCE","","d/divorce"],[2,"GIRL","","g/girl"],[2,"GRANDMA","","g/grandma"],[2,"GRANDPA","","g/grandpa"],[2,"HAVE","","h/have"],[2,"HEY","","h/hey"],[2,"HOW","","h/how"],[2,"HOW-MANY","compare: MANY","h/how-many"],[2,"LIVE","life, address, survive","l/live"],[2,"MARRIAGE","marry, spouse","m/marriage"],[2,"MOM","","m/mom"],[2,"PARENTS","","p/parents"],[2,"SINGLE","alone, someone, just, only, something","s/single"],[2,"SISTER","","s/sister"],[2,"SPELL","fingerspell","s/spell"],[2,"WORK","","w/work"],[3,"ALL","#ALL, whole","a/all"],[3,"ASK","ask-to, inquire, request","a/ask"],[3,"BAD","","b/bad"],[3,"BATHROOM","toilet, restroom","b/bathroom"],[3,"BIG","","b/big"],[3,"CITY","","c/city"],[3,"CLASS","","c/class"],[3,"COME","","c/come"],[3,"DON'T-LIKE","","d/dont-like"],[3,"FAMILY","","f/family"],[3,"FAVORITE","prefer","f/favorite"],[3,"FINE","","f/fine"],[3,"FROM","","f/from"],[3,"GO","go-there, go-to","g/go"],[3,"GOOD","better, best","g/good"],[3,"HERE","","h/here"],[3,"HOUSE","also see CITY","h/house"],[3,"MORE","","m/more"],[3,"NEED","must, have-to, should","n/need"],[3,"SCHOOL","academic","s/school"],[3,"SO-SO","sort-of","s/so-so"],[3,"SMALL","","s/small"],[3,"THINK","mind, wonder","t/think"],[3,"RAISED","grow-up","r/raised"],[3,"WANT","","w/want"],[4,"ANGRY","","a/angry"],[4,"AUNT","","a/aunt"],[4,"BABY","","b/baby"],[4,"BED","","b/bed"],[4,"BEDROOM","","b/bedroom"],[4,"BRUSH-TEETH","","b/brushteeth"],[4,"CRY","","c/cry"],[4,"DAUGHTER","","d/daughter"],[4,"DON'T-WANT","","d/dont-want"],[4,"EXCUSE","forgive, pardon","e/excuse"],[4,"FEEL","","f/feel"],[4,"FRIEND","","f/friend"],[4,"HAPPY","","h/happy"],[4,"HELP","","h/help"],[4,"HURT","pain, injury","h/hurt"],[4,"IF","","i/if"],[4,"IDEA","","i/idea"],[4,"LOVE","","l/love"],[4,"ROOM","box","r/room"],[4,"SAD","","s/sad"],[4,"SON","","s/son"],[4,"SORRY","apologize, regret","s/sorry"],[4,"STOP","","s/stop"],[4,"SUPPOSE","","s/suppose"],[4,"UNCLE","","u/uncle"],[4,"WASH","","w/wash"],[5,"CAN","able","c/can"],[5,"CAR","","c/car"],[5,"CHURCH","","c/church"],[5,"COMPUTER","","c/computer"],[5,"DO","what-do","d/do-do"],[5,"DOCTOR","","d/doctor"],[5,"DOWNLOAD","","d/download"],[5,"DRIVE","","d/drive"],[5,"EMAIL","","e/email"],[5,"GIVE","","g/give"],[5,"HOME","","h/home"],[5,"INTERNET","","i/internet"],[5,"IN","","i/inout"],[5,"MOVE","","m/move"],[5,"MOVIE","","m/movie"],[5,"OUT","","i/inout"],[5,"PLAY","","p/play"],[5,"PUT","","p/put"],[5,"SIT","","s/sit"],[5,"STAND","","s/stand"],[5,"STAY","","s/stay"],[5,"STORE","","s/store"],[5,"WALK","","w/walk"],[5,"WATCH","","w/watch"],[5,"WITH","","w/with"],[5,"VIDEO","","v/video"],[5,"WEBCAM","","w/webcam"],[6,"COLOR","","c/color"],[6,"BLACK","","b/black"],[6,"BROWN","","b/brown"],[6,"RED","","r/red"],[6,"ORANGE","","o/orange"],[6,"BLUE","","b/blue"],[6,"YELLOW","","y/yellow"],[6,"GREEN","","g/green"],[6,"WHITE","","w/white"],[6,"DRAW","art","d/draw"],[6,"FINISH","","f/finish"],[6,"FUTURE","later, will","f/future"],[6,"LONG","","l/long"],[6,"NOW","present, today","n/now"],[6,"OLD","","o/old"],[6,"PAPER","page","p/paper"],[6,"PAST","before, previously","p/past"],[6,"SELF","","s/self"],[6,"TOMORROW","","t/tomorrow"],[6,"WAIT","","w/wait"],[6,"WHEN","","w/when"],[6,"YEAR","","y/year"],[7,"AND","","a/and"],[7,"APPLE","","a/apple"],[7,"CANDY","","c/candy"],[7,"CEREAL","","c/cereal"],[7,"CHEESE","","c/cheese"],[7,"COOKIE","","c/cookie"],[7,"CUP","","c/cup"],[7,"DRINK","","d/drink"],[7,"EAT","food","e/eat"],[7,"EGG","","e/egg"],[7,"FULL","2 versions","f/full"],[7,"HAMBURGER","","h/hamburger"],[7,"HOTDOG","sausage","h/hotdog"],[7,"HUNGRY","wish","h/hungry"],[7,"MILK","","m/milk"],[7,"PIZZA","","p/pizza"],[7,"POPCORN","","p/popcorn"],[7,"SOUP","","s/soup"],[7,"TASTE","","t/taste"],[7,"WATER","","w/water"],[7,"WHAT-KIND","type, style","w/what-kind"],[8,"BACKPACK","","b/backpack"],[8,"BASKET","","b/basket"],[8,"BATTERY","electricity","b/battery"],[8,"BELT","","b/belt"],[8,"CHANGE","adapt","c/change"],[8,"CLOTHES","","c/clothes"],[8,"COAT","jacket","c/coat"],[8,"DIRTY","","d/dirty"],[8,"GLASSES","","g/glasses"],[8,"HEARING-AID","","h/hearing-aid"],[8,"OFF","","o/off"],[8,"ON","","o/on"],[8,"PANTS","","p/pants"],[8,"FIND","discover, pick-up","f/find"],[8,"SHIRT","","s/shirt"],[8,"SHOES","","s/shoes"],[8,"SOCKS","","s/socks"],[8,"UNDERWEAR","","u/underwear"],[8,"WASHING-MACHINE","","w/washingmachine"],[8,"WHICH","","w/which"],[8,"ZIP","","z/zip"],[9,"BASEMENT","","b/basement"],[9,"BATHTUB","","b/bathtub"],[9,"COUCH","","c/couch"],[9,"DOOR","open, close door","d/door"],[9,"DRESSER","","d/dresser"],[9,"DRYER","","d/dryer"],[9,"GARAGE","","g/garage"],[9,"GARBAGE","","g/garbage"],[9,"KITCHEN","","k/kitchen"],[9,"LIGHTS","","l/light"],[9,"MICROWAVE","","m/microwave"],[9,"REFRIGERATOR","","r/refrigerator"],[9,"SHOWER","","s/shower"],[9,"SINK","fingerspelled S-I-N-K","s/sink"],[9,"STOVE","fingerspelled S-T-O-V-E","s/stove"],[9,"TABLE","desk","t/table"],[9,"WINDOW","open, close window","w/window"],[9,"YESTERDAY","","y/yesterday"],[10,"BIRD","","b/bird"],[10,"BOOK","","b/book"],[10,"BUG","","b/bug"],[10,"CAT","","c/cat"],[10,"COW","","c/cow"],[10,"DOG","","d/dog"],[10,"FISH","","f/fish"],[10,"GET","","g/get"],[10,"HORSE","","h/horse"],[10,"KNOW","","k/know"],[10,"LOOK-LIKE","","l/looklike"],[10,"PET","","p/pet"],[10,"READ","","r/read"],[10,"SAME","","s/same"],[10,"SOME","","s/some"],[10,"TAKE","","t/take"],[10,"TELL","","t/tell"],[10,"TIME","o'clock","t/time"],[10,"TRUE","sure, real","t/true"],[11,"ABOUT","","a/about"],[11,"ALWAYS","","a/always"],[11,"ANY","","a/any"],[11,"BACK","#BACK","b/back"],[11,"BUT","different","b/but"],[11,"CALL","phone, named","c/call"],[11,"CAN'T","","c/cant"],[11,"FOR","","f/for"],[11,"GREAT","wonderful","g/great"],[11,"LITTLE","little-bit","l/little"],[11,"MAKE","","m/make"],[11,"NEVER","","n/never"],[11,"NEW","","n/new"],[11,"OH-I-SEE","","o/oh-i-see"],[11,"OR","","o/or"],[11,"PEOPLE","person","p/people"],[11,"SOMETIMES","","s/sometimes"],[11,"TALK","chat","t/talk"],[11,"THING","","t/thing"],[12,"AFTERNOON","","a/afternoon"],[12,"DAY","","d/day"],[12,"EQUAL","fair, level","e/equal"],[12,"EVERYDAY","","e/everyday"],[12,"FRIDAY","","f/friday"],[12,"HABIT","","h/habit"],[12,"HOUR","","h/hour"],[12,"MINUTE","","m/minute"],[12,"MONDAY","","m/monday"],[12,"MONTH","","m/month"],[12,"MORNING","","m/morning"],[12,"NIGHT","","n/night"],[12,"NOON","","n/noon"],[12,"SATURDAY","","s/saturday"],[12,"SECOND","","s/second"],[12,"SUNDAY","","s/sunday"],[12,"THURSDAY","","t/thursday"],[12,"TUESDAY","","t/tuesday"],[12,"WEDNESDAY","","w/wednesday"],[12,"WEEK","","w/week"],[12,"WEEKEND","","w/weekend"],[12,"WHAT-DO","","d/do-do"],[13,"ARTICLE","","a/article"],[13,"CLOSE-CAPTIONED","","c/close-captioned"],[13,"COLLEGE","university","c/college"],[13,"DEAF-SCHOOL","residential school","r/residential-school"],[13,"EASY","","e/easy"],[13,"FALSE","","f/false"],[13,"LIGHTS-FLASH","","l/light"],[13,"GRADUATE","","g/graduate"],[13,"HARD","","h/hard"],[13,"HARD-OF-HEARING","","h/hard-of-hearing"],[13,"HIGH-SCHOOL","","h/high-school"],[13,"INTERPRETER","","i/interpreter"],[13,"LIST","","l/list"],[13,"NOTE","","n/note"],[13,"RESEARCH","","r/research"],[13,"SQUARE","sign, blackboard","s/square"],[13,"TEST","exam, quiz","t/test"],[13,"WRITE","","w/write"],[13,"WRONG","mistake, accident","w/wrong"],[14,"AUTUMN","","a/autumn"],[14,"COLD","","c/cold"],[14,"COOL","","c/cool"],[14,"DEODORANT","","d/deodorant"],[14,"ENJOY","","e/enjoy"],[14,"FREEZE","","f/freeze"],[14,"GO-TO-BED","","g/go-to-bed"],[14,"HOT","","h/hot"],[14,"MAN","","m/man"],[14,"MOON","","m/moon"],[14,"RAIN","","r/rain"],[14,"SICK","","s/sick"],[14,"SLEEP","","s/sleep"],[14,"SNOW","","s/snow"],[14,"SPRING","plant, grow","s/spring"],[14,"SUMMER","","s/summer"],[14,"SUN","","s/sun"],[14,"SUNRISE","","s/sunrise"],[14,"USE","","u/use"],[14,"VACATION","holiday","v/vacation"],[14,"WAKE-UP","","w/wake-up"],[14,"WARM","","w/warm"],[14,"WEATHER","","w/weather"],[14,"WIND","breeze","w/wind"],[14,"WINTER","","w/winter"],[14,"WOMAN","","w/woman"],[15,"AIDE","","a/aide"],[15,"BABYSITTER","","b/babysitter"],[15,"BOSS","","b/boss"],[15,"COOK","","c/cook"],[15,"FARM","","f/farm"],[15,"FIREFIGHTER","","f/firefighter"],[15,"IN-LAW","","i/in-law"],[15,"LIBRARY","","l/library"],[15,"MAJOR","profession","m/major"],[15,"NEIGHBOR","next-to","n/neighbor"],[15,"PICTURE","photographer","p/picture"],[15,"POLICE","","p/police"],[15,"PRESIDENT","superintendent","p/president"],[15,"PRINTER","print, newspaper","p/printer"],[15,"PROGRAM","","p/program"],[15,"SCIENTIST","","s/scientist"],[15,"SECRETARY","","s/secretary"],[15,"SELF","myself, yourself","s/self"],[15,"STEPFATHER","","s/stepfather"],[15,"STEPMOTHER","","s/stepmother"],[15,"WAITER","waitress, serve","w/waiter"],[0,"PLEASE","",""]];
-const VERSION="0.1", VDATE="Nov 30";
+const VERSION="0.3", VDATE="Dec 5";
 const LP="https://www.lifeprint.com/asl101/pages-signs/";
 const store={mem:{},get(k,d){try{const v=localStorage.getItem("asltb."+k);return v===null?d:JSON.parse(v)}catch(e){return k in this.mem?this.mem[k]:d}},set(k,v){try{localStorage.setItem("asltb."+k,JSON.stringify(v))}catch(e){this.mem[k]=v}}};
 const $=s=>document.querySelector(s);
@@ -387,6 +400,37 @@ $("#badge").onclick=async()=>{
 if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
 
 renderRail();renderLesson();setTeacher(store.get("teacher",false));show(store.get("view","lessons"));
+/* header: spell the title */
+let spellT=[];
+function spellTitle(say){
+  const m=$("#spellmark");if(!m)return;
+  spellT.forEach(clearTimeout);spellT=[];
+  const parts=[...m.querySelectorAll(".hc,.with")],cur=m.querySelector(".cursor");
+  const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(still){m.classList.remove("go");parts.forEach(p=>p.classList.add("in"));cur.style.opacity=0;
+    if(say)sayTitle();return}
+  parts.forEach(p=>p.classList.remove("in","lit"));m.classList.add("go");void m.offsetWidth;
+  cur.style.opacity=1;cur.style.width="0px";cur.style.left="0px";
+  const mb=m.getBoundingClientRect();let t=120;
+  parts.forEach((p,i)=>{
+    spellT.push(setTimeout(()=>{
+      p.classList.add("in");
+      if(p.classList.contains("hc")){p.classList.add("lit");
+        const b=p.getBoundingClientRect();cur.style.left=(b.left-mb.left)+"px";cur.style.width=b.width+"px";
+        spellT.push(setTimeout(()=>p.classList.remove("lit"),260))}
+    },t));
+    t+=p.classList.contains("with")?200:300});
+  spellT.push(setTimeout(()=>{cur.style.left="0px";cur.style.width=mb.width+"px"},t+60));
+  spellT.push(setTimeout(()=>{cur.style.opacity=0;m.classList.remove("go")},t+1300));
+  if(say)sayTitle();
+}
+function sayTitle(){
+  if(!("speechSynthesis" in window)){toast("This device has no voice to read aloud");return}
+  speechSynthesis.cancel();const u=new SpeechSynthesisUtterance("A. S. L. with T. B.");u.rate=.8;speechSynthesis.speak(u)}
+$("#spellmark").addEventListener("click",()=>spellTitle(true));
+$("#spellmark").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();spellTitle(true)}});
+setTimeout(()=>spellTitle(false),250);
+
 </script>
 </body>
 </html>
