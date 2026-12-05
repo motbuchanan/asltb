@@ -1,6 +1,6 @@
 # ASL with TB: Roadmap
 
-**Current:** v0.3 · Dec 5 2026
+**Current:** v0.4 · Dec 5 2026
 
 ## What it is
 Class companion for Teacher Bill's ASL class, following Dr. Bill Vicars' Lifeprint ASL 1 order. Runs in the Clevertouch browser and installs as a PWA on iPads and phones. Four parts: Lessons, Spell it, Dictionary, Shot list (teacher only).
@@ -16,6 +16,9 @@ Class companion for Teacher Bill's ASL class, following Dr. Bill Vicars' Lifepri
 ## Shipped in v0.2
 - Header spells A-S-L with the hand pictures (letter under each) beside the title.
 - 26 public domain stand-in letters live (see Open queue).
+
+## Shipped in v0.4
+- Lifeprint is the default for every sign: a word card with no picture shows a big "See it on Lifeprint" panel (Dr. Bill Vicars' pictures and video). When Teacher Bill's picture for that sign is in the repo, it replaces the panel automatically and a smaller "Lifeprint video" button stays beside Say it. Teacher mode shows the file name to use.
 
 ## Shipped in v0.3
 - Header redesign: the title is fingerspelled in hand cards (A S L with T B), printed letter under each. Cards deal in one at a time with a plaid reading bar sliding under each; tap the title to replay and hear it. Still under reduced motion.
