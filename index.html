@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="build" content="0.4">
+<meta name="build" content="0.5">
 <meta name="robots" content="noindex">
 <title>ASL with TB</title>
 <meta name="description" content="Teacher Bill's ASL class companion: lessons, fingerspelling and a sign dictionary.">
@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<!-- ASL with TB v0.4 · Dec 5 2026 -->
+<!-- ASL with TB v0.5 · Dec 8 2026 -->
 <style>
 :root{
   --ground:#dfe4e8; --card:#ffffff; --ink:#1c1f24; --soft:#5d6670;
@@ -64,7 +64,7 @@ footer.foot{display:flex;justify-content:space-between;align-items:center;gap:12
 .rail button.cur{border-color:var(--red)}
 .rail button.cur::after{content:"";position:absolute;left:6px;right:6px;bottom:4px;height:6px;border-radius:3px;background:var(--plaid);background-size:12px 12px}
 .rail button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
-.rail .wide{grid-column:1/-1;font-size:.85em}
+.rail .wide{grid-column:1/-1;font-size:1em;text-align:left;padding:0 14px}
 
 /* word card */
 .card{background:var(--card);border-radius:var(--r2);padding:clamp(16px,2.2vw,40px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(16px,2.5vw,48px);align-items:start}
@@ -72,7 +72,7 @@ footer.foot{display:flex;justify-content:space-between;align-items:center;gap:12
 .tag{border:1.5px solid var(--line);border-radius:4px;padding:3px 8px}
 .tag.week{border-color:var(--red);color:var(--red)}
 .word{font-size:clamp(44px,5vw + 10px,110px);font-weight:800;line-height:1;margin:.25em 0 .1em;overflow-wrap:anywhere}
-.also{color:var(--soft);margin:0 0 .8em}
+footer.foot a{color:inherit}
 .fs{display:flex;flex-wrap:wrap;gap:10px;margin:.4em 0 1em}
 .lt{width:clamp(56px,4.5vw + 20px,110px);aspect-ratio:5/6;border:2px solid var(--line);border-radius:var(--r1);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;background:#fff;overflow:hidden;position:relative}
 .lt img{width:100%;height:78%;object-fit:contain;position:absolute;top:4%}
@@ -215,7 +215,7 @@ a.btn.lpsmall{display:none}
   <section class="view" id="v-dict">
     <div class="dtools">
       <input id="dq" type="search" placeholder="Find a sign" aria-label="Find a sign">
-      <select id="dlesson" aria-label="Lesson"></select>
+      <select id="dlesson" aria-label="Week"></select>
     </div>
     <div class="grid" id="dgrid"></div>
   </section>
@@ -223,19 +223,19 @@ a.btn.lpsmall{display:none}
   <section class="view" id="v-shots">
     <div class="shot">
       <div class="dtools">
-        <select id="slesson" aria-label="Lesson"></select>
-        <button class="btn" id="copyNeed">Copy the needed list</button>
+        <select id="slesson" aria-label="Week"></select>
+        <button class="btn" id="copyNeed">Copy the file names</button>
       </div>
       <div class="sum" id="ssum"></div>
-      <p class="note">Send each picture to Mot with the exact file name shown. Signs that move get START and FINISH side by side in one picture. The full how-to is in the guide.</p>
+      <p class="note">Every sign already links to Lifeprint. Your pictures are optional: send any you make to Mot with the exact file name shown, and they replace the Lifeprint panel for that sign. Signs that move get START and FINISH side by side in one picture.</p>
       <table><thead><tr><th>Sign</th><th>File name</th><th>Status</th><th>Picture</th></tr></thead><tbody id="sbody"></tbody></table>
     </div>
   </section>
 </main>
 
 <footer class="foot">
-  <span>Lesson order follows Dr. Bill Vicars' ASL University at Lifeprint.com.</span>
-  <button class="badge" id="badge">v0.4 · Dec 5</button>
+  <span>Sign videos: <a href="https://www.lifeprint.com" target="_blank" rel="noopener">Lifeprint.com</a></span>
+  <button class="badge" id="badge">v0.5 · Dec 8</button>
 </footer>
 </div>
 
@@ -243,8 +243,45 @@ a.btn.lpsmall{display:none}
 <div class="toast" id="toast"></div>
 
 <script>
-const WORDS=[[1,"AGAIN","repeat, re-, over","a/again"],[1,"DEAF","","d/deaf"],[1,"DON'T-UNDERSTAND","","u/understand"],[1,"HEARING","culturally hearing; say, public","h/hearing"],[1,"LEARN","","l/learn"],[1,"LIKE","the feeling","l/like"],[1,"MEANING","","m/meaning"],[1,"MEET","","m/meet"],[1,"NAME","","n/name"],[1,"NICE","clean","n/nice"],[1,"NO","","n/no"],[1,"SIGN","as in signing","s/sign"],[1,"SLOW","","s/slow"],[1,"STUDENT","","s/student"],[1,"TEACHER","","t/teacher"],[1,"THANK-YOU","","t/thankyou"],[1,"UNDERSTAND","","u/understand"],[1,"WHAT","","w/what"],[1,"WHERE","","w/where"],[1,"WHO","","w/who"],[1,"WHY","","w/why"],[1,"YES","","y/yes"],[1,"YOUR","","y/your"],[1,"WE","us","w/we"],[1,"IX (point)","he, she, it, me, you, this, there, that person","i/ix"],[2,"BOY","","b/boy"],[2,"BROTHER","","b/brother"],[2,"CHILD","children","c/child"],[2,"DAD","","d/dad"],[2,"DIVORCE","","d/divorce"],[2,"GIRL","","g/girl"],[2,"GRANDMA","","g/grandma"],[2,"GRANDPA","","g/grandpa"],[2,"HAVE","","h/have"],[2,"HEY","","h/hey"],[2,"HOW","","h/how"],[2,"HOW-MANY","compare: MANY","h/how-many"],[2,"LIVE","life, address, survive","l/live"],[2,"MARRIAGE","marry, spouse","m/marriage"],[2,"MOM","","m/mom"],[2,"PARENTS","","p/parents"],[2,"SINGLE","alone, someone, just, only, something","s/single"],[2,"SISTER","","s/sister"],[2,"SPELL","fingerspell","s/spell"],[2,"WORK","","w/work"],[3,"ALL","#ALL, whole","a/all"],[3,"ASK","ask-to, inquire, request","a/ask"],[3,"BAD","","b/bad"],[3,"BATHROOM","toilet, restroom","b/bathroom"],[3,"BIG","","b/big"],[3,"CITY","","c/city"],[3,"CLASS","","c/class"],[3,"COME","","c/come"],[3,"DON'T-LIKE","","d/dont-like"],[3,"FAMILY","","f/family"],[3,"FAVORITE","prefer","f/favorite"],[3,"FINE","","f/fine"],[3,"FROM","","f/from"],[3,"GO","go-there, go-to","g/go"],[3,"GOOD","better, best","g/good"],[3,"HERE","","h/here"],[3,"HOUSE","also see CITY","h/house"],[3,"MORE","","m/more"],[3,"NEED","must, have-to, should","n/need"],[3,"SCHOOL","academic","s/school"],[3,"SO-SO","sort-of","s/so-so"],[3,"SMALL","","s/small"],[3,"THINK","mind, wonder","t/think"],[3,"RAISED","grow-up","r/raised"],[3,"WANT","","w/want"],[4,"ANGRY","","a/angry"],[4,"AUNT","","a/aunt"],[4,"BABY","","b/baby"],[4,"BED","","b/bed"],[4,"BEDROOM","","b/bedroom"],[4,"BRUSH-TEETH","","b/brushteeth"],[4,"CRY","","c/cry"],[4,"DAUGHTER","","d/daughter"],[4,"DON'T-WANT","","d/dont-want"],[4,"EXCUSE","forgive, pardon","e/excuse"],[4,"FEEL","","f/feel"],[4,"FRIEND","","f/friend"],[4,"HAPPY","","h/happy"],[4,"HELP","","h/help"],[4,"HURT","pain, injury","h/hurt"],[4,"IF","","i/if"],[4,"IDEA","","i/idea"],[4,"LOVE","","l/love"],[4,"ROOM","box","r/room"],[4,"SAD","","s/sad"],[4,"SON","","s/son"],[4,"SORRY","apologize, regret","s/sorry"],[4,"STOP","","s/stop"],[4,"SUPPOSE","","s/suppose"],[4,"UNCLE","","u/uncle"],[4,"WASH","","w/wash"],[5,"CAN","able","c/can"],[5,"CAR","","c/car"],[5,"CHURCH","","c/church"],[5,"COMPUTER","","c/computer"],[5,"DO","what-do","d/do-do"],[5,"DOCTOR","","d/doctor"],[5,"DOWNLOAD","","d/download"],[5,"DRIVE","","d/drive"],[5,"EMAIL","","e/email"],[5,"GIVE","","g/give"],[5,"HOME","","h/home"],[5,"INTERNET","","i/internet"],[5,"IN","","i/inout"],[5,"MOVE","","m/move"],[5,"MOVIE","","m/movie"],[5,"OUT","","i/inout"],[5,"PLAY","","p/play"],[5,"PUT","","p/put"],[5,"SIT","","s/sit"],[5,"STAND","","s/stand"],[5,"STAY","","s/stay"],[5,"STORE","","s/store"],[5,"WALK","","w/walk"],[5,"WATCH","","w/watch"],[5,"WITH","","w/with"],[5,"VIDEO","","v/video"],[5,"WEBCAM","","w/webcam"],[6,"COLOR","","c/color"],[6,"BLACK","","b/black"],[6,"BROWN","","b/brown"],[6,"RED","","r/red"],[6,"ORANGE","","o/orange"],[6,"BLUE","","b/blue"],[6,"YELLOW","","y/yellow"],[6,"GREEN","","g/green"],[6,"WHITE","","w/white"],[6,"DRAW","art","d/draw"],[6,"FINISH","","f/finish"],[6,"FUTURE","later, will","f/future"],[6,"LONG","","l/long"],[6,"NOW","present, today","n/now"],[6,"OLD","","o/old"],[6,"PAPER","page","p/paper"],[6,"PAST","before, previously","p/past"],[6,"SELF","","s/self"],[6,"TOMORROW","","t/tomorrow"],[6,"WAIT","","w/wait"],[6,"WHEN","","w/when"],[6,"YEAR","","y/year"],[7,"AND","","a/and"],[7,"APPLE","","a/apple"],[7,"CANDY","","c/candy"],[7,"CEREAL","","c/cereal"],[7,"CHEESE","","c/cheese"],[7,"COOKIE","","c/cookie"],[7,"CUP","","c/cup"],[7,"DRINK","","d/drink"],[7,"EAT","food","e/eat"],[7,"EGG","","e/egg"],[7,"FULL","2 versions","f/full"],[7,"HAMBURGER","","h/hamburger"],[7,"HOTDOG","sausage","h/hotdog"],[7,"HUNGRY","wish","h/hungry"],[7,"MILK","","m/milk"],[7,"PIZZA","","p/pizza"],[7,"POPCORN","","p/popcorn"],[7,"SOUP","","s/soup"],[7,"TASTE","","t/taste"],[7,"WATER","","w/water"],[7,"WHAT-KIND","type, style","w/what-kind"],[8,"BACKPACK","","b/backpack"],[8,"BASKET","","b/basket"],[8,"BATTERY","electricity","b/battery"],[8,"BELT","","b/belt"],[8,"CHANGE","adapt","c/change"],[8,"CLOTHES","","c/clothes"],[8,"COAT","jacket","c/coat"],[8,"DIRTY","","d/dirty"],[8,"GLASSES","","g/glasses"],[8,"HEARING-AID","","h/hearing-aid"],[8,"OFF","","o/off"],[8,"ON","","o/on"],[8,"PANTS","","p/pants"],[8,"FIND","discover, pick-up","f/find"],[8,"SHIRT","","s/shirt"],[8,"SHOES","","s/shoes"],[8,"SOCKS","","s/socks"],[8,"UNDERWEAR","","u/underwear"],[8,"WASHING-MACHINE","","w/washingmachine"],[8,"WHICH","","w/which"],[8,"ZIP","","z/zip"],[9,"BASEMENT","","b/basement"],[9,"BATHTUB","","b/bathtub"],[9,"COUCH","","c/couch"],[9,"DOOR","open, close door","d/door"],[9,"DRESSER","","d/dresser"],[9,"DRYER","","d/dryer"],[9,"GARAGE","","g/garage"],[9,"GARBAGE","","g/garbage"],[9,"KITCHEN","","k/kitchen"],[9,"LIGHTS","","l/light"],[9,"MICROWAVE","","m/microwave"],[9,"REFRIGERATOR","","r/refrigerator"],[9,"SHOWER","","s/shower"],[9,"SINK","fingerspelled S-I-N-K","s/sink"],[9,"STOVE","fingerspelled S-T-O-V-E","s/stove"],[9,"TABLE","desk","t/table"],[9,"WINDOW","open, close window","w/window"],[9,"YESTERDAY","","y/yesterday"],[10,"BIRD","","b/bird"],[10,"BOOK","","b/book"],[10,"BUG","","b/bug"],[10,"CAT","","c/cat"],[10,"COW","","c/cow"],[10,"DOG","","d/dog"],[10,"FISH","","f/fish"],[10,"GET","","g/get"],[10,"HORSE","","h/horse"],[10,"KNOW","","k/know"],[10,"LOOK-LIKE","","l/looklike"],[10,"PET","","p/pet"],[10,"READ","","r/read"],[10,"SAME","","s/same"],[10,"SOME","","s/some"],[10,"TAKE","","t/take"],[10,"TELL","","t/tell"],[10,"TIME","o'clock","t/time"],[10,"TRUE","sure, real","t/true"],[11,"ABOUT","","a/about"],[11,"ALWAYS","","a/always"],[11,"ANY","","a/any"],[11,"BACK","#BACK","b/back"],[11,"BUT","different","b/but"],[11,"CALL","phone, named","c/call"],[11,"CAN'T","","c/cant"],[11,"FOR","","f/for"],[11,"GREAT","wonderful","g/great"],[11,"LITTLE","little-bit","l/little"],[11,"MAKE","","m/make"],[11,"NEVER","","n/never"],[11,"NEW","","n/new"],[11,"OH-I-SEE","","o/oh-i-see"],[11,"OR","","o/or"],[11,"PEOPLE","person","p/people"],[11,"SOMETIMES","","s/sometimes"],[11,"TALK","chat","t/talk"],[11,"THING","","t/thing"],[12,"AFTERNOON","","a/afternoon"],[12,"DAY","","d/day"],[12,"EQUAL","fair, level","e/equal"],[12,"EVERYDAY","","e/everyday"],[12,"FRIDAY","","f/friday"],[12,"HABIT","","h/habit"],[12,"HOUR","","h/hour"],[12,"MINUTE","","m/minute"],[12,"MONDAY","","m/monday"],[12,"MONTH","","m/month"],[12,"MORNING","","m/morning"],[12,"NIGHT","","n/night"],[12,"NOON","","n/noon"],[12,"SATURDAY","","s/saturday"],[12,"SECOND","","s/second"],[12,"SUNDAY","","s/sunday"],[12,"THURSDAY","","t/thursday"],[12,"TUESDAY","","t/tuesday"],[12,"WEDNESDAY","","w/wednesday"],[12,"WEEK","","w/week"],[12,"WEEKEND","","w/weekend"],[12,"WHAT-DO","","d/do-do"],[13,"ARTICLE","","a/article"],[13,"CLOSE-CAPTIONED","","c/close-captioned"],[13,"COLLEGE","university","c/college"],[13,"DEAF-SCHOOL","residential school","r/residential-school"],[13,"EASY","","e/easy"],[13,"FALSE","","f/false"],[13,"LIGHTS-FLASH","","l/light"],[13,"GRADUATE","","g/graduate"],[13,"HARD","","h/hard"],[13,"HARD-OF-HEARING","","h/hard-of-hearing"],[13,"HIGH-SCHOOL","","h/high-school"],[13,"INTERPRETER","","i/interpreter"],[13,"LIST","","l/list"],[13,"NOTE","","n/note"],[13,"RESEARCH","","r/research"],[13,"SQUARE","sign, blackboard","s/square"],[13,"TEST","exam, quiz","t/test"],[13,"WRITE","","w/write"],[13,"WRONG","mistake, accident","w/wrong"],[14,"AUTUMN","","a/autumn"],[14,"COLD","","c/cold"],[14,"COOL","","c/cool"],[14,"DEODORANT","","d/deodorant"],[14,"ENJOY","","e/enjoy"],[14,"FREEZE","","f/freeze"],[14,"GO-TO-BED","","g/go-to-bed"],[14,"HOT","","h/hot"],[14,"MAN","","m/man"],[14,"MOON","","m/moon"],[14,"RAIN","","r/rain"],[14,"SICK","","s/sick"],[14,"SLEEP","","s/sleep"],[14,"SNOW","","s/snow"],[14,"SPRING","plant, grow","s/spring"],[14,"SUMMER","","s/summer"],[14,"SUN","","s/sun"],[14,"SUNRISE","","s/sunrise"],[14,"USE","","u/use"],[14,"VACATION","holiday","v/vacation"],[14,"WAKE-UP","","w/wake-up"],[14,"WARM","","w/warm"],[14,"WEATHER","","w/weather"],[14,"WIND","breeze","w/wind"],[14,"WINTER","","w/winter"],[14,"WOMAN","","w/woman"],[15,"AIDE","","a/aide"],[15,"BABYSITTER","","b/babysitter"],[15,"BOSS","","b/boss"],[15,"COOK","","c/cook"],[15,"FARM","","f/farm"],[15,"FIREFIGHTER","","f/firefighter"],[15,"IN-LAW","","i/in-law"],[15,"LIBRARY","","l/library"],[15,"MAJOR","profession","m/major"],[15,"NEIGHBOR","next-to","n/neighbor"],[15,"PICTURE","photographer","p/picture"],[15,"POLICE","","p/police"],[15,"PRESIDENT","superintendent","p/president"],[15,"PRINTER","print, newspaper","p/printer"],[15,"PROGRAM","","p/program"],[15,"SCIENTIST","","s/scientist"],[15,"SECRETARY","","s/secretary"],[15,"SELF","myself, yourself","s/self"],[15,"STEPFATHER","","s/stepfather"],[15,"STEPMOTHER","","s/stepmother"],[15,"WAITER","waitress, serve","w/waiter"],[0,"PLEASE","",""]];
-const VERSION="0.4", VDATE="Dec 5";
+// Teacher Bill's class word list. Edit freely: [week, "WORD", "lifeprint link path"]
+const WEEKS=[[1,"Week of Dec 7"],[0,"Class words"]];
+const WORDS=[[1,"ANGRY","a/angry"],
+[1,"AUNT","a/aunt"],
+[1,"BABY","b/baby"],
+[1,"BED","b/bed"],
+[1,"BEDROOM","b/bedroom"],
+[1,"BRUSH-TEETH","b/brushteeth"],
+[1,"CRY","c/cry"],
+[1,"DAUGHTER","d/daughter"],
+[1,"DON'T-WANT","d/dont-want"],
+[1,"EXCUSE","e/excuse"],
+[1,"FEEL","f/feel"],
+[1,"FRIEND","f/friend"],
+[1,"HAPPY","h/happy"],
+[1,"HELP","h/help"],
+[1,"HURT","h/hurt"],
+[1,"IF","i/if"],
+[1,"IDEA","i/idea"],
+[1,"LOVE","l/love"],
+[1,"ROOM","r/room"],
+[1,"SAD","s/sad"],
+[1,"SON","s/son"],
+[1,"SORRY","s/sorry"],
+[1,"STOP","s/stop"],
+[1,"SUPPOSE","s/suppose"],
+[1,"UNCLE","u/uncle"],
+[1,"WASH","w/wash"],
+[0,"HELP","h/help"],
+[0,"EAT","e/eat"],
+[0,"DRINK","d/drink"],
+[0,"MORE","m/more"],
+[0,"PLEASE",""],
+[0,"THANK-YOU","t/thankyou"],
+[0,"YES","y/yes"],
+[0,"NO","n/no"],
+[0,"GOOD","g/good"],
+[0,"BAD","b/bad"]];
+const VERSION="0.5", VDATE="Dec 8";
 const LP="https://www.lifeprint.com/asl101/pages-signs/";
 const store={mem:{},get(k,d){try{const v=localStorage.getItem("asltb."+k);return v===null?d:JSON.parse(v)}catch(e){return k in this.mem?this.mem[k]:d}},set(k,v){try{localStorage.setItem("asltb."+k,JSON.stringify(v))}catch(e){this.mem[k]=v}}};
 const $=s=>document.querySelector(s);
@@ -255,9 +292,14 @@ const pretty=g=>g.replace(/-/g," ");
 
 // build entries, merge duplicates by slug
 const bySlug={}; const ENTRIES=[];
-WORDS.forEach(([l,g,also,path])=>{const s=slug(g);
-  if(bySlug[s]){bySlug[s].lessons.push(l);return}
-  const e={gloss:g,slug:s,also,path,lessons:[l],lesson:l};bySlug[s]=e;ENTRIES.push(e)});
+const WNAME={};WEEKS.forEach(([id,n])=>WNAME[id]=n);
+const WIDS=WEEKS.map(w=>w[0]);
+const wname=l=>WNAME[l]||("Week "+l);
+const firstWeek=WIDS.find(i=>i!==0)??WIDS[0];
+const okWeek=v=>WIDS.includes(v)?v:firstWeek;
+WORDS.forEach(([l,g,path])=>{const s=slug(g);
+  if(bySlug[s]){if(!bySlug[s].lessons.includes(l))bySlug[s].lessons.push(l);if(!bySlug[s].path&&path)bySlug[s].path=path;return}
+  const e={gloss:g,slug:s,path,lessons:[l],lesson:l};bySlug[s]=e;ENTRIES.push(e)});
 const LESSONS={};ENTRIES.forEach(e=>e.lessons.forEach(l=>{(LESSONS[l]=LESSONS[l]||[]).push(e)}));
 
 // image probing (no list to maintain)
@@ -283,10 +325,9 @@ function speak(text){
 
 function cardHTML(e,cur){
   const wk=e.lessons.includes(+cur);
-  const ls=e.lessons.map(l=>l?("Lesson "+l):"Everyday").join(" · ");
+  const ls=e.lessons.map(wname).join(" · ");
   return '<div><div class="meta"><span class="tag'+(wk?" week":"")+'">'+ls+(wk?" · this week":"")+'</span></div>'+
     '<div class="word">'+esc(pretty(e.gloss))+'</div>'+
-    (e.also?'<p class="also">Also: '+esc(e.also)+'</p>':'')+
     '<div class="fsslot"></div>'+
     '<div class="acts"><button class="btn solid say">Say it</button>'+
     (e.path?'<a class="btn lpsmall" target="_blank" rel="noopener" href="'+LP+e.path+'.htm">Lifeprint video</a>':'')+
@@ -295,7 +336,7 @@ function cardHTML(e,cur){
       '<div class="sign"><div class="coming"><strong>Picture coming</strong>Teacher Bill hasn\'t sent this one yet.<span class="tonly"><code>'+signFile(e)+'</code></span></div></div>');
 }
 function fillCard(el,e){
-  el.className="card";el.innerHTML=cardHTML(e,store.get("cur",4));
+  el.className="card";el.innerHTML=cardHTML(e,okWeek(store.get("cur",firstWeek)));
   const L=letters(e.gloss);
   el.querySelector(".fsslot").appendChild(L?strip(L):Object.assign(document.createElement("p"),{className:"note",textContent:"Shown by pointing, not spelled."}));
   el.querySelector(".say").onclick=()=>speak(pretty(e.gloss));
@@ -303,17 +344,15 @@ function fillCard(el,e){
 }
 
 // LESSONS view
-let lsel=store.get("lsel",store.get("cur",4)), lidx=0;
-function renderRail(){const cur=store.get("cur",4);const r=$("#rail");
-  r.innerHTML="<h2>Lessons</h2>";
-  for(let i=1;i<=15;i++){const b=document.createElement("button");b.textContent=i;b.setAttribute("aria-pressed",i===lsel);
-    if(i===cur)b.classList.add("cur");b.setAttribute("aria-label","Lesson "+i+(i===cur?", this week":""));
-    b.onclick=()=>{lsel=i;lidx=0;store.set("lsel",i);renderRail();renderLesson()};r.appendChild(b)}
-  const ev=document.createElement("button");ev.className="wide";ev.textContent="Everyday";ev.setAttribute("aria-pressed",lsel===0);
-  ev.onclick=()=>{lsel=0;lidx=0;store.set("lsel",0);renderRail();renderLesson()};r.appendChild(ev);
-  if(document.body.classList.contains("teacher")){const set=document.createElement("button");set.className="wide";
-    set.textContent=lsel?("Make "+lsel+" this week"):"Pick a lesson to set this week";
-    set.onclick=()=>{if(!lsel)return;store.set("cur",lsel);toast("Lesson "+lsel+" is now this week");renderRail();renderLesson()};r.appendChild(set)}
+let lsel=okWeek(store.get("wsel",store.get("cur",firstWeek))), lidx=0;
+function renderRail(){const cur=okWeek(store.get("cur",firstWeek));const r=$("#rail");
+  r.innerHTML="<h2>Weeks</h2>";
+  WEEKS.forEach(([id,name])=>{const b=document.createElement("button");b.className="wide";b.textContent=name;b.setAttribute("aria-pressed",id===lsel);
+    if(id===cur)b.classList.add("cur");b.setAttribute("aria-label",name+(id===cur?", this week":""));
+    b.onclick=()=>{lsel=id;lidx=0;store.set("wsel",id);renderRail();renderLesson()};r.appendChild(b)});
+  if(document.body.classList.contains("teacher")&&lsel!==cur&&lsel!==0){const set=document.createElement("button");set.className="wide";
+    set.textContent="Make this the current week";
+    set.onclick=()=>{store.set("cur",lsel);toast(wname(lsel)+" is now this week");renderRail();renderLesson()};r.appendChild(set)}
 }
 function renderLesson(){const list=LESSONS[lsel]||[];lidx=Math.max(0,Math.min(lidx,list.length-1));
   if(!list.length){$("#lcard").innerHTML="";return}
@@ -351,15 +390,15 @@ $("#sayIt").onclick=()=>{const v=$("#spellIn").value.trim();if(v)speak(v)};
 $("#clearIt").onclick=()=>{$("#spellIn").value="";renderSpell()};
 
 // DICTIONARY
-function lessonOptions(sel,all){sel.innerHTML=(all?'<option value="all">All lessons</option>':'')+
-  Array.from({length:15},(_,i)=>'<option value="'+(i+1)+'">Lesson '+(i+1)+'</option>').join("")+'<option value="0">Everyday</option>'}
+function lessonOptions(sel,all){sel.innerHTML=(all?'<option value="all">All words</option>':'')+
+  WEEKS.map(([id,n])=>'<option value="'+id+'">'+esc(n)+'</option>').join("")}
 lessonOptions($("#dlesson"),true);
 function renderDict(){const q=$("#dq").value.trim().toLowerCase(), L=$("#dlesson").value;
   const g=$("#dgrid");g.innerHTML="";
-  ENTRIES.filter(e=>(L==="all"||e.lessons.includes(+L))&&(!q||e.gloss.toLowerCase().includes(q)||e.also.toLowerCase().includes(q)))
+  ENTRIES.filter(e=>(L==="all"||e.lessons.includes(+L))&&(!q||e.gloss.toLowerCase().includes(q)))
     .sort((a,b)=>a.gloss.localeCompare(b.gloss)).forEach(e=>{
     const t=document.createElement("button");t.className="tile";
-    t.innerHTML="<b>"+esc(pretty(e.gloss))+"</b><span>"+e.lessons.map(l=>l?("L"+l):"Everyday").join(" ")+"</span>";
+    t.innerHTML="<b>"+esc(pretty(e.gloss))+"</b><span>"+esc(e.lessons.map(wname).join(" · "))+"</span>";
     probe(signFile(e)).then(ok=>{if(ok)t.classList.add("has")});
     t.onclick=()=>openDlg(e);g.appendChild(t)});
   if(!g.children.length)g.innerHTML='<p class="note">No signs match that yet.</p>';}
@@ -377,11 +416,11 @@ async function renderShots(){const L=+$("#slesson").value;const list=(LESSONS[L]
   const body=$("#sbody");body.innerHTML="";let have_=0;const need=[];
   for(const e of list){const ok=await probe(signFile(e));if(ok)have_++;else need.push(signFile(e));
     const tr=document.createElement("tr");
-    tr.innerHTML="<td><b>"+esc(pretty(e.gloss))+"</b>"+(e.also?'<div class="note">'+esc(e.also)+"</div>":"")+"</td><td><code>"+signFile(e)+"</code></td>"+
-      '<td class="'+(ok?"st-have":"st-need")+'">'+(ok?"Have it":"Needed")+"</td><td>"+(e.path?'<a target="_blank" rel="noopener" href="'+LP+e.path+'.htm">How it\'s signed</a>':"")+"</td>";
+    tr.innerHTML="<td><b>"+esc(pretty(e.gloss))+"</b></td><td><code>"+signFile(e)+"</code></td>"+
+      '<td class="'+(ok?"st-have":"st-need")+'">'+(ok?"Your picture":"Lifeprint")+"</td><td>"+(e.path?'<a target="_blank" rel="noopener" href="'+LP+e.path+'.htm">How it\'s signed</a>':"")+"</td>";
     body.appendChild(tr)}
-  $("#ssum").innerHTML="<span>"+list.length+" signs</span><span class='st-have'>"+have_+" have</span><span class='st-need'>"+need.length+" needed</span>";
-  $("#copyNeed").onclick=()=>{const txt="Lesson "+L+" pictures needed:\n"+need.join("\n");
+  $("#ssum").innerHTML="<span>"+list.length+" signs</span><span class='st-have'>"+have_+" have</span><span class='st-need'>"+need.length+" using Lifeprint</span>";
+  $("#copyNeed").onclick=()=>{const txt=wname(L)+": pictures you could add\n"+need.join("\n");
     (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>toast("Copied "+need.length+" file names"),()=>toast("Copy needs the live site address"))};
 }
 $("#slesson").addEventListener("change",renderShots);
@@ -389,7 +428,7 @@ $("#slesson").addEventListener("change",renderShots);
 // tabs and teacher switch
 function show(v){document.querySelectorAll("nav.tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.v===v));
   document.querySelectorAll("section.view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));
-  if(v==="spell")renderSpell();if(v==="dict")renderDict();if(v==="shots"){$("#slesson").value=store.get("cur",4);renderShots()}
+  if(v==="spell")renderSpell();if(v==="dict")renderDict();if(v==="shots"){$("#slesson").value=okWeek(store.get("cur",firstWeek));renderShots()}
   store.set("view",v);}
 document.querySelectorAll("nav.tabs button").forEach(b=>b.onclick=()=>show(b.dataset.v));
 function setTeacher(on){document.body.classList.toggle("teacher",on);$("#tswitch").setAttribute("aria-pressed",on);
